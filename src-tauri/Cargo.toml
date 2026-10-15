@@ -1,0 +1,32 @@
+[package]
+name = "ai-coding-workbench"
+version = "0.1.0"
+edition = "2021"
+description = "AI Coding Workbench: OmniRoute drafts, Claude Code review, human approval gates"
+
+[lib]
+name = "workbench_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1", features = ["v4"] }
+sha2 = "0.10"
+hex = "0.4"
+chrono = { version = "0.4", features = ["serde"] }
+keyring = { version = "3", features = ["windows-native"] }
+regex = "1"
+anyhow = "1"
+
+[dev-dependencies]
+wiremock = "0.6"
+tempfile = "3"
